@@ -123,9 +123,73 @@
         }
 
         .main-wrapper { margin-top: 85px; flex: 1; }
-        .hero { height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 1px solid var(--border-color); padding: 0 20px; }
+        
+        /* تصميم الـ Hero Section المحدث لخلفية أكثر وضوحاً وفخامة */
+        .hero { 
+            height: 80vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            border-bottom: 1px solid var(--border-color); 
+            padding: 0 20px; 
+            position: relative;
+            background-color: #0c0c0c;
+            overflow: hidden;
+        }
+
+        /* شبكة كلمات وتر الاحترافية بوضوح متوازن وتوزيع فني */
+        .hero-watermark-bg {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 40px;
+            padding: 30px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.07; /* وضوح أفضل وأبرز من السابق */
+            transform: rotate(-12deg);
+        }
+
+        .hero-watermark-bg span {
+            font-family: var(--font-arabic-title);
+            font-size: 5rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        /* إضافة تأثير قناع تدرج خفيف (Gradient Mask) لتتداخل الخلفية بأناقة مع حواف الـ Hero */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, rgba(10, 10, 10, 0.85) 90%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero h1, .hero p, .hero a { 
+            position: relative; 
+            z-index: 2; 
+        }
+
         .hero h1 { font-family: var(--font-arabic-title); font-size: 4rem; margin-bottom: 15px; }
         .hero p { font-size: 1.1rem; color: var(--muted-gray); max-width: 600px; margin-bottom: 30px; }
+        
         .btn-classic { display: inline-block; padding: 14px 35px; border: 1px solid var(--text-white); color: var(--text-white); text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.4s ease; background: transparent; text-align: center; }
         .btn-classic:hover { background: var(--text-white); color: var(--bg-black); }
         .featured { padding: 80px 40px; max-width: 1400px; margin: 0 auto; }
@@ -206,6 +270,14 @@
 
     <div class="main-wrapper">
         <section class="hero">
+            <!-- خلفية كلمات وتر المتكررة المحسنة -->
+            <div class="hero-watermark-bg">
+                <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
+                <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
+                <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
+                <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
+            </div>
+
             <h1>الأناقة في التناغم البسيط</h1>
             <p>مجموعة أزياء كلاسيكية فاخرة بالأبيض والأسود تعكس التناغم والجمال الهادئ.</p>
             <a href="shop.html" class="btn-classic">تصفح التشكيلة الكاملة</a>
