@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتجر | WATAR - وتر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --card-black: #111111;
+            --text-white: #f5f5f5;
+            --muted-gray: #888888;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --font-arabic-title: 'Amiri', serif;
+            --font-english-title: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-black);
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px;
+            color: var(--text-white); font-family: var(--font-body); overflow-x: hidden; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh;
+        }
+        @media (min-width: 992px) {
+            * { cursor: none !important; }
+            .cursor-dot, .cursor-outline { display: block; position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: 9999; }
+            .cursor-dot { width: 8px; height: 8px; background-color: #fff; }
+            .cursor-outline { width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); transition: transform 0.15s ease-out; }
+        }
+        header { position: fixed; top: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10, 10, 10, 0.90); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); }
+        .logo { font-family: var(--font-arabic-title); font-size: 2rem; font-weight: 700; color: #fff; text-decoration: none; line-height: 1; text-align: center; }
+        .logo span { font-family: var(--font-english-title); font-size: 0.8rem; display: block; margin-top: 2px; letter-spacing: 5px; color: var(--muted-gray); }
+        nav ul { display: flex; list-style: none; gap: 35px; }
+        nav a { color: #fff; text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; position: relative; padding-bottom: 4px; transition: color 0.3s; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; right: 0; background-color: #fff; transition: width 0.3s ease; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        .nav-icons { display: flex; align-items: center; gap: 15px; }
+        .cart-icon { color: #fff; text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+        .cart-count { background: #fff; color: #000; font-size: 0.75rem; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        .mobile-nav { display: none; position: fixed; top: 75px; right: 0; width: 100%; background: rgba(10, 10, 10, 0.98); border-bottom: 1px solid var(--border-color); padding: 30px 20px; z-index: 999; backdrop-filter: blur(15px); text-align: center; }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .mobile-nav a { color: #fff; text-decoration: none; font-size: 1.1rem; letter-spacing: 2px; }
+        .main-wrapper { margin-top: 85px; flex: 1; }
+        .shop-container { padding: 60px 40px; max-width: 1400px; margin: 0 auto; }
+        .shop-header { text-align: center; margin-bottom: 40px; }
+        .shop-title { font-family: var(--font-arabic-title); font-size: 3rem; margin-bottom: 10px; }
+        .filter-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
+        .filter-btn { background: none; border: 1px solid var(--border-color); color: #fff; padding: 10px 25px; cursor: pointer; transition: all 0.3s; font-size: 0.85rem; font-family: inherit; }
+        .filter-btn.active, .filter-btn:hover { background: #fff; color: #000; }
+        .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .item-card { border: 1px solid var(--border-color); padding: 20px; background: var(--card-black); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.3s; }
+        .item-card:hover { border-color: rgba(255, 255, 255, 0.4); }
+        .item-img { height: 320px; background: #1a1a1a; display: flex; align-items: center; justify-content: center; color: var(--muted-gray); margin-bottom: 20px; border: 1px solid var(--border-color); font-family: var(--font-english-title); text-align: center; }
+        .btn-classic { display: inline-block; padding: 12px 30px; border: 1px solid var(--text-white); color: var(--text-white); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.4s ease; background: transparent; text-align: center; }
+        .btn-classic:hover { background: var(--text-white); color: var(--bg-black); }
+        footer { border-top: 1px solid var(--border-color); padding: 70px 40px 30px; background: #000; margin-top: auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 50px; }
+        .footer-brand .logo { margin-bottom: 15px; display: inline-block; text-align: right; }
+        .footer-desc { color: var(--muted-gray); font-size: 0.85rem; max-width: 320px; line-height: 1.7; }
+        .footer-title { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--muted-gray); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .footer-links a:hover { color: #fff; }
+        .newsletter-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border-color); padding: 12px 0; color: #fff; outline: none; margin-bottom: 15px; font-size: 0.85rem; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 25px; font-size: 0.75rem; color: var(--muted-gray); }
+        
+        @media (max-width: 991px) {
+            header { padding: 15px 20px; }
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .shop-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .shop-container { padding: 40px 20px; }
+        }
+        @media (max-width: 600px) {
+            header { padding: 12px 15px; }
+            .logo { font-size: 1.6rem; }
+            .shop-title { font-size: 2.2rem; }
+            .shop-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 35px; text-align: center; }
+            .footer-brand .logo { text-align: center; display: block; margin: 0 auto 15px auto; }
+            .footer-desc { margin: 0 auto; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+            footer { padding: 40px 20px 20px; }
+            .filter-bar { gap: 10px; }
+            .filter-btn { padding: 8px 18px; font-size: 0.8rem; }
+            .item-card > div[style*="display:flex"] { flex-direction: column; gap: 8px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <header>
+        <a href="index.html" class="logo">وتر<span>WATAR</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="shop.html" class="active">المتجر</a></li>
+                <li><a href="about.html">عن وتر</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="cart.html" class="cart-icon">سلة التسوق <span class="cart-count">0</span></a>
+            <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="shop.html">المتجر</a></li>
+            <li><a href="about.html">عن وتر</a></li>
+        </ul>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="shop-container">
+            <div class="shop-header">
+                <h1 class="shop-title">التشكيلة الكاملة</h1>
+                <p style="color: var(--muted-gray); font-size: 0.9rem;">بساطة الألوان الكلاسيكية بلمسة راقية تناسب كل الأوقات</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterItems('all', this)">الكل</button>
+                <button class="filter-btn" onclick="filterItems('shirts', this)">قُمصان</button>
+                <button class="filter-btn" onclick="filterItems('jackets', this)">جاكيتات</button>
+                <button class="filter-btn" onclick="filterItems('pants', this)">بنطال</button>
+            </div>
+
+            <div class="shop-grid">
+                <div class="item-card" data-category="shirts">
+                    <div class="item-img">WATAR SHIRT 01</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                        <h3>قميص وتر الأكسفورد</h3><span>1,200 EGP</span>
+                    </div>
+                    <a href="product-detail.html?id=1" class="btn-classic">تفاصيل المنتج</a>
+                </div>
+                <div class="item-card" data-category="jackets">
+                    <div class="item-img">WATAR BLAZER 02</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                        <h3>بليزر أسود فاخر</h3><span>2,800 EGP</span>
+                    </div>
+                    <a href="product-detail.html?id=2" class="btn-classic">تفاصيل المنتج</a>
+                </div>
+                <div class="item-card" data-category="pants">
+                    <div class="item-img">WATAR PANTS 03</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                        <h3>بنطال كلاسيك فاخر</h3><span>1,500 EGP</span>
+                    </div>
+                    <a href="product-detail.html?id=3" class="btn-classic">تفاصيل المنتج</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">وتر<span>WATAR</span></a>
+                <p class="footer-desc">عالم من الأناقة الكلاسيكية بالتصميمات البسيطة بالأبيض والأسود لصناعة هويتك الخاصة الحصرية.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">التنقل</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="shop.html">المتجر</a></li>
+                    <li><a href="about.html">عن البراند</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">المساعدة والدعم</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html?type=shipping">الشحن والتوصيل</a></li>
+                    <li><a href="support.html?type=returns">سياسة الاسترجاع</a></li>
+                    <li><a href="support.html?type=sizing">جدول المقاسات</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">النشرة البريدية</h4>
+                <input type="email" placeholder="أدخل بريدك الإلكتروني" class="newsletter-input">
+                <button class="btn-classic" style="width: 100%;">اشتراك</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WATAR BRAND. جميع الحقوق محفوظة.</p>
+            <p>DESIGNED FOR CLASSIC LOVERS</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        function filterItems(category, btn) {
+            const items = document.querySelectorAll('.item-card');
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            items.forEach(item => {
+                item.style.display = (category === 'all' || item.dataset.category === category) ? 'flex' : 'none';
+            });
+        }
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobileNav');
+            nav.style.display = (nav.style.display === 'block') ? 'none' : 'block';
+        }
+        const dot = document.getElementById('cursorDot');
+        const outline = document.getElementById('cursorOutline');
+        if (window.innerWidth >= 992 && dot && outline) {
+            window.addEventListener('mousemove', function(e) {
+                dot.style.left = e.clientX + 'px';
+                dot.style.top = e.clientY + 'px';
+                outline.animate({ left: e.clientX + 'px', top: e.clientY + 'px' }, { duration: 300, fill: "forwards" });
+            });
+        }
+
+        function updateCartBadgeGlobal() {
+            let cart = JSON.parse(localStorage.getItem('watar_cart')) || [];
+            let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelectorAll('.cart-count').forEach(badge => {
+                badge.innerText = total;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartBadgeGlobal);
+    </script>
+</body>
+</html>

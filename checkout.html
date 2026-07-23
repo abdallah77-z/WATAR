@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الطلب | WATAR - وتر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --card-black: #111111;
+            --text-white: #f5f5f5;
+            --muted-gray: #888888;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --font-arabic-title: 'Amiri', serif;
+            --font-english-title: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-black);
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px;
+            color: var(--text-white); font-family: var(--font-body); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
+        }
+        @media (min-width: 992px) {
+            * { cursor: none !important; }
+            .cursor-dot, .cursor-outline { display: block; position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: 9999; }
+            .cursor-dot { width: 8px; height: 8px; background-color: #fff; }
+            .cursor-outline { width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); transition: transform 0.15s ease-out; }
+        }
+        header { position: fixed; top: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10, 10, 10, 0.90); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); }
+        .logo { font-family: var(--font-arabic-title); font-size: 2rem; font-weight: 700; color: #fff; text-decoration: none; line-height: 1; text-align: center; }
+        .logo span { font-family: var(--font-english-title); font-size: 0.8rem; display: block; margin-top: 2px; letter-spacing: 5px; color: var(--muted-gray); }
+        nav ul { display: flex; list-style: none; gap: 35px; }
+        nav a { color: #fff; text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; position: relative; padding-bottom: 4px; transition: color 0.3s; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; right: 0; background-color: #fff; transition: width 0.3s ease; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        .nav-icons { display: flex; align-items: center; gap: 15px; }
+        .cart-icon { color: #fff; text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+        .cart-count { background: #fff; color: #000; font-size: 0.75rem; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        .mobile-nav { display: none; position: fixed; top: 75px; right: 0; width: 100%; background: rgba(10, 10, 10, 0.98); border-bottom: 1px solid var(--border-color); padding: 30px 20px; z-index: 999; backdrop-filter: blur(15px); text-align: center; }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .mobile-nav a { color: #fff; text-decoration: none; font-size: 1.1rem; letter-spacing: 2px; }
+        .main-wrapper { margin-top: 85px; flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        .checkout-box { width: 100%; max-width: 650px; background: var(--card-black); border: 1px solid var(--border-color); padding: 40px; }
+        .title { font-family: var(--font-arabic-title); font-size: 2.5rem; margin-bottom: 25px; text-align: center; }
+        .form-group { margin-bottom: 20px; text-align: right; }
+        .form-group label { display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; }
+        .form-control { width: 100%; background: #181818; border: 1px solid var(--border-color); padding: 12px 15px; color: #fff; outline: none; font-family: inherit; font-size: 0.9rem; }
+        .form-control:focus { border-color: #fff; }
+        .summary-card { background: #181818; padding: 20px; border: 1px dashed var(--border-color); margin-bottom: 25px; font-size: 0.9rem; line-height: 1.8; max-height: 200px; overflow-y: auto; text-align: right; }
+        .btn-whatsapp { width: 100%; padding: 16px; background: #fff; color: #000; border: none; font-weight: bold; cursor: pointer; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; font-family: inherit; text-align: center; }
+        .btn-whatsapp:hover { background: #25d366; color: #fff; }
+        footer { border-top: 1px solid var(--border-color); padding: 70px 40px 30px; background: #000; margin-top: auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 50px; }
+        .footer-brand .logo { margin-bottom: 15px; display: inline-block; text-align: right; }
+        .footer-desc { color: var(--muted-gray); font-size: 0.85rem; max-width: 320px; line-height: 1.7; }
+        .footer-title { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--muted-gray); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .footer-links a:hover { color: #fff; }
+        .btn-classic { display: inline-block; padding: 12px 30px; border: 1px solid var(--text-white); color: var(--text-white); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.4s ease; background: transparent; text-align: center; }
+        .btn-classic:hover { background: var(--text-white); color: var(--bg-black); }
+        .newsletter-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border-color); padding: 12px 0; color: #fff; outline: none; margin-bottom: 15px; font-size: 0.85rem; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 25px; font-size: 0.75rem; color: var(--muted-gray); }
+
+        @media (max-width: 991px) {
+            header { padding: 15px 20px; }
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+        }
+        @media (max-width: 600px) {
+            header { padding: 12px 15px; }
+            .logo { font-size: 1.6rem; }
+            .checkout-box { padding: 25px 15px; margin: 10px; }
+            .title { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 35px; text-align: center; }
+            .footer-brand .logo { text-align: center; display: block; margin: 0 auto 15px auto; }
+            .footer-desc { margin: 0 auto; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+            footer { padding: 40px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <header>
+        <a href="index.html" class="logo">وتر<span>WATAR</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="shop.html">المتجر</a></li>
+                <li><a href="about.html">عن وتر</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="cart.html" class="cart-icon">سلة التسوق <span class="cart-count">0</span></a>
+            <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="shop.html">المتجر</a></li>
+            <li><a href="about.html">عن وتر</a></li>
+        </ul>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="checkout-box">
+            <h1 class="title">إتمام الشراء عبر الواتساب</h1>
+
+            <div class="summary-card" id="orderSummaryBox">
+                <!-- يتم جلب تفاصيل السلة هنا -->
+            </div>
+
+            <form id="checkoutForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label>الاسم بالكامل *</label>
+                    <input type="text" id="custName" class="form-control" required placeholder="مثال: أحمد محمود">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف للتواصل *</label>
+                    <input type="tel" id="custPhone" class="form-control" required placeholder="010XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>العنوان التفصيلي وملاحظات التوصيل *</label>
+                    <textarea id="custAddress" class="form-control" rows="3" required placeholder="المحافظة - المدينة - الشارع - رقم العمارة"></textarea>
+                </div>
+
+                <button type="submit" class="btn-whatsapp">تأكيد وإرسال الطلب للواتساب &larr;</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">وتر<span>WATAR</span></a>
+                <p class="footer-desc">عالم من الأناقة الكلاسيكية بالتصميمات البسيطة بالأبيض والأسود لصناعة هويتك الخاصة الحصرية.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">التنقل</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="shop.html">المتجر</a></li>
+                    <li><a href="about.html">عن البراند</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">المساعدة والدعم</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html?type=shipping">الشحن والتوصيل</a></li>
+                    <li><a href="support.html?type=returns">سياسة الاسترجاع</a></li>
+                    <li><a href="support.html?type=sizing">جدول المقاسات</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">النشرة البريدية</h4>
+                <input type="email" placeholder="أدخل بريدك الإلكتروني" class="newsletter-input">
+                <button class="btn-classic" style="width: 100%;">اشتراك</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WATAR BRAND. جميع الحقوق محفوظة.</p>
+            <p>DESIGNED FOR CLASSIC LOVERS</p>
+        </div>
+    </footer>
+
+    <script>
+        const BRAND_WHATSAPP_NUMBER = "201012414084"; // استبدل برقم الواتساب الخاص بك
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem('watar_cart')) || [];
+        }
+
+        function loadOrderSummary() {
+            const cart = getCart();
+            const box = document.getElementById('orderSummaryBox');
+            
+            if (cart.length === 0) {
+                box.innerHTML = `<p style="color:#888; text-align:center;">السلة فارغة. يرجى اختيار منتجات أولاً.</p>`;
+                return;
+            }
+
+            let html = `<strong>المنتجات المطلوبة:</strong><ul style="list-style:none; padding:0; margin-top:8px;">`;
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                grandTotal += itemTotal;
+                html += `<li style="border-bottom:1px solid rgba(255,255,255,0.08); padding:6px 0;">
+                    ${index + 1}. ${item.title} <br>
+                    <span style="color:#888; font-size:0.8rem;">المقاس: ${item.size} | اللون: ${item.color} | الكمية: ${item.quantity} | السعر: ${itemTotal.toLocaleString()} EGP</span>
+                </li>`;
+            });
+
+            html += `</ul><div style="margin-top:10px; font-weight:bold; border-top:1px solid #444; padding-top:5px;">الإجمالي الكلي: ${grandTotal.toLocaleString()} EGP</div>`;
+            box.innerHTML = html;
+        }
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('السلة فارغة!');
+                return;
+            }
+
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const address = document.getElementById('custAddress').value;
+
+            let productsListText = "";
+            let grandTotal = 0;
+
+            cart.forEach((item, i) => {
+                let itemTotal = item.price * item.quantity;
+                grandTotal += itemTotal;
+                productsListText += `
+*المنتج (${i + 1}):* ${item.title}
+• *المقاس:* ${item.size}
+• *اللون:* ${item.color}
+• *الكمية:* ${item.quantity}
+• *السعر:* ${itemTotal.toLocaleString()} EGP
+--------------------------------`;
+            });
+
+            const message = 
+`*طلب جديد من موقع WATAR 🖤*
+--------------------------------
+${productsListText}
+*إجمالي الطلب:* ${grandTotal.toLocaleString()} EGP
+
+*بيانات العميل:*
+• *الاسم:* ${name}
+• *الهاتف:* ${phone}
+• *العنوان:* ${address}
+--------------------------------
+رجاء تأكيد الطلب وبدء إجراءات الشحن.`;
+
+            window.open(`https://wa.me/${BRAND_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+
+            localStorage.removeItem('watar_cart');
+            
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1000);
+        }
+
+        function updateCartBadge() {
+            const cart = getCart();
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelectorAll('.cart-count').forEach(c => c.innerText = total);
+        }
+
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobileNav');
+            nav.style.display = (nav.style.display === 'block') ? 'none' : 'block';
+        }
+
+        const dot = document.getElementById('cursorDot');
+        const outline = document.getElementById('cursorOutline');
+        if (window.innerWidth >= 992 && dot && outline) {
+            window.addEventListener('mousemove', function(e) {
+                dot.style.left = e.clientX + 'px';
+                dot.style.top = e.clientY + 'px';
+                outline.animate({ left: e.clientX + 'px', top: e.clientY + 'px' }, { duration: 300, fill: "forwards" });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartBadge();
+            loadOrderSummary();
+        });
+    </script>
+</body>
+</html>
