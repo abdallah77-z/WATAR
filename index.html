@@ -122,9 +122,9 @@
             opacity: 1;
         }
 
-        .main-wrapper { margin-top: 85px; flex: 1; }
+        .main-wrapper { margin-top: 0; flex: 1; }
         
-        /* تصميم الـ Hero Section المحدث لخلفية أكثر وضوحاً وفخامة */
+        /* تصميم الـ Hero Section ليبدأ تحت الناف بار مباشرة ويغطي المساحة كاملة */
         .hero { 
             height: 80vh; 
             display: flex; 
@@ -133,13 +133,12 @@
             align-items: center; 
             text-align: center; 
             border-bottom: 1px solid var(--border-color); 
-            padding: 0 20px; 
+            padding: 100px 20px 0 20px; 
             position: relative;
             background-color: #0c0c0c;
             overflow: hidden;
         }
 
-        /* شبكة كلمات وتر الاحترافية بوضوح متوازن وتوزيع فني */
         .hero-watermark-bg {
             position: absolute;
             top: -10%;
@@ -148,18 +147,18 @@
             height: 120%;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            grid-template-rows: repeat(4, 1fr);
-            gap: 40px;
-            padding: 30px;
+            grid-template-rows: repeat(5, 1fr);
+            gap: 20px;
+            padding: 10px;
             pointer-events: none;
             z-index: 1;
-            opacity: 0.07; /* وضوح أفضل وأبرز من السابق */
+            opacity: 0.08;
             transform: rotate(-12deg);
         }
 
         .hero-watermark-bg span {
             font-family: var(--font-arabic-title);
-            font-size: 5rem;
+            font-size: 4.5rem;
             font-weight: 700;
             color: #ffffff;
             display: flex;
@@ -169,7 +168,6 @@
             white-space: nowrap;
         }
 
-        /* إضافة تأثير قناع تدرج خفيف (Gradient Mask) لتتداخل الخلفية بأناقة مع حواف الـ Hero */
         .hero::after {
             content: '';
             position: absolute;
@@ -219,6 +217,20 @@
             .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
             .hero h1 { font-size: 2.8rem; }
             .featured { padding: 50px 20px; }
+            
+            /* تغطية كاملة للمساحة تحت الناف بار على الموبايل */
+            .hero {
+                padding-top: 90px;
+            }
+            .hero-watermark-bg {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(6, 1fr);
+                gap: 15px;
+                opacity: 0.09;
+            }
+            .hero-watermark-bg span {
+                font-size: 3.2rem;
+            }
         }
         @media (max-width: 600px) {
             header { padding: 12px 15px; }
@@ -270,8 +282,9 @@
 
     <div class="main-wrapper">
         <section class="hero">
-            <!-- خلفية كلمات وتر المتكررة المحسنة -->
+            <!-- خلفية كلمات وتر المتكررة تغطي المساحة بالكامل تحت الناف بار -->
             <div class="hero-watermark-bg">
+                <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
                 <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
                 <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
                 <span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span><span>وتر</span>
