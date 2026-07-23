@@ -45,9 +45,83 @@
         .cart-icon { color: #fff; text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
         .cart-count { background: #fff; color: #000; font-size: 0.75rem; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
         .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
-        .mobile-nav { display: none; position: fixed; top: 75px; right: 0; width: 100%; background: rgba(10, 10, 10, 0.98); border-bottom: 1px solid var(--border-color); padding: 30px 20px; z-index: 999; backdrop-filter: blur(15px); text-align: center; }
-        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 20px; align-items: center; }
-        .mobile-nav a { color: #fff; text-decoration: none; font-size: 1.1rem; letter-spacing: 2px; }
+        
+        /* تصميم القائمة الجانبية الاحترافية للموبايل */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(12, 12, 12, 0.98);
+            border-left: 1px solid var(--border-color);
+            padding: 40px 30px;
+            z-index: 9999;
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+        }
+        .mobile-nav.open {
+            transform: translateX(0);
+        }
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-menu-btn:hover {
+            color: var(--muted-gray);
+        }
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        .mobile-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        .mobile-nav a:hover {
+            color: var(--muted-gray);
+        }
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9988;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
         .main-wrapper { margin-top: 85px; flex: 1; }
         .about-hero { height: 45vh; min-height: 320px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
         .about-title { font-family: var(--font-arabic-title); font-size: 3.5rem; margin-bottom: 20px; }
@@ -120,11 +194,18 @@
         </div>
     </header>
 
+    <!-- القائمة الجانبية الاحترافية للموبايل -->
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMobileNav()"></div>
     <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo" style="font-size: 1.5rem;">وتر<span>WATAR</span></a>
+            <button class="close-menu-btn" onclick="toggleMobileNav()">✕</button>
+        </div>
         <ul>
-            <li><a href="index.html">الرئيسية</a></li>
-            <li><a href="shop.html">المتجر</a></li>
-            <li><a href="about.html">عن وتر</a></li>
+            <li><a href="index.html" onclick="toggleMobileNav()">الرئيسية</a></li>
+            <li><a href="shop.html" onclick="toggleMobileNav()">المتجر</a></li>
+            <li><a href="about.html" onclick="toggleMobileNav()" class="active">عن وتر</a></li>
+            <li><a href="support.html" onclick="toggleMobileNav()">المساعدة والدعم</a></li>
         </ul>
     </div>
 
@@ -210,7 +291,16 @@
     <script>
         function toggleMobileNav() {
             const nav = document.getElementById('mobileNav');
-            nav.style.display = (nav.style.display === 'block') ? 'none' : 'block';
+            const overlay = document.getElementById('menuOverlay');
+            
+            nav.classList.toggle('open');
+            overlay.classList.toggle('active');
+            
+            if (nav.classList.contains('open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
         }
 
         const dot = document.getElementById('cursorDot');
